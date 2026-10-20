@@ -1,0 +1,109 @@
+/* Dress-up world: glossy Y2K chrome, jelly colour and a quiet pixel-free grid. */
+body.dressup-page{
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+  isolation:isolate;
+  background-color:#f0e9ff;
+  background-image:
+    radial-gradient(circle at 8% 12%,#ff9ed7bb 0 5.5%,transparent 5.8%),
+    radial-gradient(circle at 92% 18%,#8deaf4b5 0 7%,transparent 7.3%),
+    radial-gradient(circle at 12% 81%,#b898f6a8 0 8%,transparent 8.3%),
+    radial-gradient(circle at 87% 83%,#fff2a9ba 0 7%,transparent 7.3%),
+    linear-gradient(90deg,#ffffff70 1px,transparent 1px),
+    linear-gradient(#ffffff70 1px,transparent 1px),
+    linear-gradient(145deg,#fff5fb,#e8f8ff 41%,#eee4ff 73%,#fff3fa);
+  background-size:auto,auto,auto,auto,44px 44px,44px 44px,auto;
+  background-attachment:fixed;
+}
+body.dressup-page::before{
+  content:'✦';position:fixed;z-index:0;top:170px;right:2vw;
+  color:#ffffffde;text-shadow:0 0 1px #a878ce,3px 4px 0 #e5a7d7,0 0 26px #d48dea;
+  font:96px/1 Georgia,serif;pointer-events:none;transform:rotate(-14deg);
+}
+body.dressup-page::after{
+  content:'♡ 2000 ✦';position:fixed;z-index:0;bottom:8vh;left:2vw;
+  color:#a95aac78;text-shadow:1px 1px #fff;letter-spacing:5px;
+  font:bold 20px/1.4 Arial,sans-serif;pointer-events:none;transform:rotate(-8deg);
+}
+.dressup-page .site-header,.dressup-page .version-tabs,.dressup-page main,.dressup-page .guide-page{position:relative;z-index:1}
+.dressup-page .site-header{
+  background:linear-gradient(90deg,#fff6fce9,#ecfcffe0,#f5ecffe9);
+  border-bottom:1px solid #ffffff;
+  box-shadow:0 3px 0 #baa0d37d,0 9px 26px #684a9222;
+  backdrop-filter:blur(18px);
+}
+.dressup-page .brand-icon{
+  color:#69458f;background:linear-gradient(145deg,#fff,#ffc2e4 37%,#b8f2fa 73%,#d3b8fa);
+  border:1px solid #fff;box-shadow:inset 3px 3px 7px #fff,inset -3px -3px 8px #885ba74d,0 4px 0 #a788c9;
+}
+.dressup-page .version-tabs a{background:linear-gradient(135deg,#fffdfef2,#f5edffde);box-shadow:inset 0 1px #fff,0 5px 16px #72529829;backdrop-filter:blur(12px)}
+.dressup-page .version-tabs::before{font-size:16px;top:-27px}
+.dressup-page .version-tabs a[aria-current=page]{background:linear-gradient(130deg,#fff,#eadbff 55%,#c9f8fd);box-shadow:inset 0 0 0 1px #fff,0 4px 0 #a88bc9,0 12px 21px #7d5daa38}
+.dressup-page .version-tabs a:hover{transform:translateY(-2px)}
+.dressup-page .room-link,.dressup-page .music-controls button{
+  background:linear-gradient(#fff,#eee5fa);border-color:#b8a3d2;box-shadow:0 3px 0 #b9a3d3;
+}
+.dressup-page .intro h1{text-shadow:0 2px #fff}
+.dressup-page .intro h1 em{color:#874aa7}
+.dressup-page .intro-note{padding:14px 18px;border:1px dashed #ac8acb;border-radius:47% 42% 48% 43%;background:#ffffffbd;box-shadow:6px 6px 0 #d1f6f5}
+.dressup-page .intro-note>span{color:#d74a9a}
+.dressup-page .model-panel,.dressup-page .wardrobe-panel,.dressup-page .lookbook{
+  border:1px solid #fff;background:#fffdfcec;
+  box-shadow:0 0 0 2px #bda2d676,7px 9px 0 #d0f1f6,0 20px 48px #634a8b20;
+  backdrop-filter:blur(14px);
+}
+.dressup-page .wardrobe-panel{box-shadow:0 0 0 2px #daaed47b,7px 9px 0 #e6d9ff,0 20px 48px #634a8b20}
+.dressup-page .stage-heading{background:linear-gradient(90deg,#f8e9ff,#e4faff,#fff0f7);border-bottom-color:#d9c0ea}
+.dressup-page .stage-heading i{background:#ed65ae;box-shadow:0 0 0 4px #fbd7eb,0 0 10px #ed65ae}
+.dressup-page .stage-tools,.dressup-page .look-summary{background:linear-gradient(95deg,#fff9fe,#f0fcff)}
+.dressup-page .stage-tools button,.dressup-page .wardrobe-tabs button[aria-pressed=true]{box-shadow:0 3px 0 #d3bde8}
+.dressup-page .wardrobe-tabs{background:linear-gradient(100deg,#efdaf9,#dff8fd,#f8eaf6);border:1px solid #fff;box-shadow:0 3px 0 #d6bde8}
+.dressup-page .wardrobe-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dressup-page .outfit-card,.dressup-page .part-card,.dressup-page .detail-options button,.dressup-page .album-card{background:linear-gradient(145deg,#fff,#fbf3ff);border-color:#dfd1ed;box-shadow:0 3px 0 #eadbf2}
+.dressup-page .outfit-card[aria-pressed=true],.dressup-page .part-card[aria-pressed=true],.dressup-page .detail-options button[aria-pressed=true]{background:linear-gradient(135deg,#fff,#e9dcfa,#e3f9fc);box-shadow:inset 0 0 0 1px #fff,0 3px 0 #a58ac4}
+.dressup-page .primary-button,.dressup-page .runway-button,.dressup-page .story-button{background:linear-gradient(100deg,#8060af,#bb65aa);color:#fff;box-shadow:0 4px 0 #5d427f}
+.dressup-page .mission-card{background:linear-gradient(145deg,#f5e9ff,#e9faff,#fff3f9);border-color:#cbb4e2}
+.dressup-page .guide-page{background:#fffdfec9;box-shadow:0 0 0 2px #dac4ea,0 20px 48px #634a8b20;backdrop-filter:blur(14px)}
+.dressup-page .guide-page .guide-return{background:linear-gradient(100deg,#8060af,#bb65aa);box-shadow:0 4px 0 #5d427f}
+
+body.chaos-page{
+  background-color:#ffe6f4;
+  background-image:
+    radial-gradient(circle at 7% 13%,#ff6ab6b8 0 5.5%,transparent 5.8%),
+    radial-gradient(circle at 93% 15%,#70edf0c2 0 7%,transparent 7.3%),
+    radial-gradient(circle at 14% 83%,#ab7af6a5 0 8%,transparent 8.3%),
+    radial-gradient(circle at 86% 81%,#fff080c9 0 7%,transparent 7.3%),
+    linear-gradient(90deg,#ffffff85 1px,transparent 1px),
+    linear-gradient(#ffffff85 1px,transparent 1px),
+    linear-gradient(145deg,#fff0fa,#defbff 39%,#fff0b1 72%,#ffd0e7);
+}
+.chaos-page::after{content:'♡ CHAOS ✷ 2000 ♡';color:#bf4c9b80}
+.chaos-page .site-header{background:linear-gradient(90deg,#fff1f9ed,#e4ffffe3,#fff5c3e8);box-shadow:0 3px 0 #ed88b5,0 9px 26px #8a3b7629}
+.chaos-page .brand-icon{color:#8a275f;background:linear-gradient(145deg,#fff,#ff9fcf 40%,#98f7f3 75%,#fff08b);box-shadow:inset 3px 3px 7px #fff,inset -3px -3px 8px #b82c7650,0 4px 0 #c65491}
+.chaos-page .chaos-stamp{background:#fff28b;border:2px dashed #d0498a;box-shadow:3px 3px 0 #c64f86;transform:rotate(2deg)}
+.chaos-page .version-tabs a[aria-current=page]{background:linear-gradient(130deg,#fff,#ffb9dc 54%,#a8f9f4);border-color:#b9447a;color:#8e2555;box-shadow:inset 0 0 0 1px #fff,0 4px 0 #c35a8d,0 12px 21px #b9447a39}
+.chaos-page .chaos-intro h1 em{color:#af3a81}
+.chaos-page .issue-sticker{background:linear-gradient(145deg,#fff68a,#ffcf5a);box-shadow:4px 4px 0 #cf508f,8px 8px 0 #7ce7e9}
+.chaos-page .chaos-stage-panel,.chaos-page .chaos-wardrobe,.chaos-page .chaos-album{border:1px solid #fff;background:#fffdf9eb;box-shadow:0 0 0 2px #ee81b38a,7px 9px 0 #94eceac2,0 20px 50px #8a2c6625;backdrop-filter:blur(14px)}
+.chaos-page .chaos-wardrobe{box-shadow:0 0 0 2px #74dedd8a,7px 9px 0 #ff9bc8bd,0 20px 50px #8a2c6625}
+.chaos-page .panel-top,.chaos-page .chaos-tabs{background:linear-gradient(95deg,#ffd4e9,#e4ffff,#fff4b3)}
+.chaos-page .panel-top{border-bottom-color:#dc80af}
+.chaos-page .chaos-stage-tools{background:linear-gradient(95deg,#fff5fa,#efffff)}
+.chaos-page .chaos-stage-tools button{background:linear-gradient(#fff,#fff1d2);border-color:#d39ab8;box-shadow:0 3px 0 #eeb2d1}
+.chaos-page .chaos-stage-tools button:first-child{background:linear-gradient(#fff,#ffd8e9)}
+.chaos-page .speech{background:linear-gradient(90deg,#fff5e7,#fff0fa)}
+.chaos-page .chaos-tabs{border:1px solid #fff;box-shadow:0 3px 0 #eeb2d1}
+.chaos-page .chaos-tabs button[aria-pressed=true]{background:#fff;box-shadow:0 3px 0 #d66c9e}
+.chaos-page .costume-card,.chaos-page .option-grid button,.chaos-page .album-card{background:linear-gradient(145deg,#fff,#fff4e8);border-color:#e7b2cb;box-shadow:0 3px 0 #f1d1e0}
+.chaos-page .costume-card[aria-pressed=true],.chaos-page .option-grid button[aria-pressed=true]{background:linear-gradient(135deg,#fff,#ffe0ed,#e5ffff);box-shadow:inset 0 0 0 1px #fff,0 3px 0 #c96896}
+.chaos-page .chaos-primary{background:linear-gradient(90deg,#b43c69,#8551b8);box-shadow:0 4px 0 #753a6e}
+.chaos-page .chaos-start,.chaos-page .guide-button{box-shadow:0 3px 0 #e8adc9}
+@media(max-width:760px){
+  .dressup-page .version-tabs::before{font-size:16px;top:-28px;right:18px;letter-spacing:0}
+  body.dressup-page::before{font-size:64px;top:160px;right:-8px;opacity:.6}
+  body.dressup-page::after{display:none}
+  .dressup-page .model-panel,.dressup-page .wardrobe-panel,.dressup-page .lookbook,.chaos-page .chaos-stage-panel,.chaos-page .chaos-wardrobe,.chaos-page .chaos-album{box-shadow:0 0 0 2px #dfb9d58c,4px 5px 0 #dcf7f6}
+  .dressup-page .intro-note{display:none}
+}
+@media(prefers-reduced-motion:reduce){.dressup-page .version-tabs a{transition:none}}
