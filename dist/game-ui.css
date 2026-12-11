@@ -1,0 +1,515 @@
+/* RED ROOM — pixel arcade UI layer */
+:root {
+  --game-red: #ff5148;
+  --game-orange: #ff9f43;
+  --game-mint: #9ee8b4;
+  --game-cyan: #78d8e8;
+  --game-yellow: #ffe071;
+  --game-edge: #3f4858;
+  --game-inset: #080a0f;
+  --game-panel-top: #1b2029;
+  --game-panel-bottom: #101319;
+  --game-drop: #05070a;
+}
+
+/* A faint game-board grid keeps the large basement areas active without hiding the art. */
+main {
+  background-image:
+    linear-gradient(rgba(120, 216, 232, .025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 216, 232, .025) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Shared cabinet frame. Four tiny corner brackets create a pixel HUD silhouette. */
+.panel,
+.stat-strip,
+.audio-controls,
+.bulk-toolbar,
+.fairness-summary,
+.proof-info,
+.hash-box,
+.system-card,
+.results-panel {
+  border: 1px solid var(--game-edge);
+  background-color: var(--game-panel-bottom);
+  background-image:
+    linear-gradient(var(--game-cyan), var(--game-cyan)),
+    linear-gradient(var(--game-cyan), var(--game-cyan)),
+    linear-gradient(var(--game-cyan), var(--game-cyan)),
+    linear-gradient(var(--game-cyan), var(--game-cyan)),
+    linear-gradient(135deg, rgba(255,255,255,.055), transparent 36%),
+    linear-gradient(180deg, var(--game-panel-top), var(--game-panel-bottom));
+  background-repeat: no-repeat;
+  background-position: 10px 10px, 10px 10px, calc(100% - 10px) calc(100% - 10px), calc(100% - 10px) calc(100% - 10px), 0 0, 0 0;
+  background-size: 12px 2px, 2px 12px, 12px 2px, 2px 12px, 100% 100%, 100% 100%;
+  box-shadow:
+    0 0 0 1px var(--game-inset),
+    inset 0 1px 0 rgba(255,255,255,.09),
+    inset 0 -2px 0 rgba(0,0,0,.45),
+    0 7px 0 var(--game-drop),
+    0 14px 30px rgba(0,0,0,.24);
+}
+
+.panel,
+.stat-strip,
+.audio-controls,
+.system-card,
+.results-panel {
+  border-radius: 10px;
+}
+
+/* Header rails make each region read like a playable game module. */
+.panel-heading,
+.section-heading {
+  position: relative;
+  min-height: 58px;
+  padding-inline: 16px;
+  border-bottom: 1px solid #343c48;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 2px, transparent 2px 8px),
+    linear-gradient(180deg, rgba(35,41,52,.9), rgba(15,18,24,.58));
+}
+
+.section-heading {
+  margin-bottom: 14px;
+  border: 1px solid #343c48;
+  border-radius: 10px;
+  box-shadow: inset 0 1px rgba(255,255,255,.06), 0 4px 0 #080a0e;
+}
+
+.panel-heading::before,
+.section-heading::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 4px;
+  height: 30px;
+  border-radius: 0 3px 3px 0;
+  background: var(--game-red);
+  box-shadow: 0 0 12px rgba(255,81,72,.76);
+  animation: game-led-pulse 2.2s steps(2, end) infinite;
+}
+
+.panel-index {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  min-height: 28px;
+  padding: 2px 7px;
+  border: 1px solid #596373;
+  border-bottom-color: #171b22;
+  color: var(--game-yellow);
+  background: #252b36;
+  box-shadow: inset 0 1px rgba(255,255,255,.12), 0 3px 0 #080a0e;
+  text-shadow: 0 0 8px rgba(255,224,113,.46);
+}
+
+.panel-heading h2,
+.section-heading h2 {
+  text-shadow: 2px 2px 0 #050609;
+}
+
+/* Stats become separate cartridges with clear activity colors. */
+.stat-strip {
+  overflow: hidden;
+}
+
+.stat-strip > div {
+  position: relative;
+  padding-top: 23px;
+  background: linear-gradient(180deg, rgba(255,255,255,.025), transparent 48%);
+}
+
+.stat-strip > div::before {
+  content: "";
+  position: absolute;
+  inset: 0 12px auto;
+  height: 3px;
+  background: var(--game-red);
+  box-shadow: 0 0 10px rgba(255,81,72,.55);
+}
+
+.stat-strip > div:nth-child(2)::before { background: var(--game-mint); box-shadow: 0 0 10px rgba(158,232,180,.48); }
+.stat-strip > div:nth-child(3)::before { background: var(--game-cyan); box-shadow: 0 0 10px rgba(120,216,232,.48); }
+.stat-strip > div:nth-child(4)::before { background: var(--game-yellow); box-shadow: 0 0 10px rgba(255,224,113,.48); }
+
+.stat-label,
+.mini-tag,
+.dim-tag,
+.mint-tag,
+.tiny-chip,
+.live-badge {
+  letter-spacing: .08em;
+}
+
+/* Arcade button language — bright top edge, heavy bottom edge, physical press. */
+.menu-toggle,
+.menu-close,
+.wallet-button,
+.add-balance,
+.text-button,
+.audio-controls > button,
+.filters > button,
+.bulk-toolbar button,
+.submit-button,
+.equip-button,
+.sell-button,
+.secondary-button,
+.verify-button,
+.modal-primary,
+.modal-secondary,
+.result-actions button,
+.catalog-tabs > button,
+.deposit-amounts > button,
+.slot-pick,
+.rotate-button,
+.help-link {
+  border: 1px solid #566171;
+  border-bottom-color: #11151b;
+  background: linear-gradient(180deg, #2b323e 0%, #1b2029 52%, #141820 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.14),
+    inset 2px 0 0 rgba(255,255,255,.025),
+    0 3px 0 #07090c;
+  text-shadow: 1px 1px 0 #07090c;
+  transition: transform .1s steps(2, end), border-color .12s, color .12s, box-shadow .12s, filter .12s;
+}
+
+.menu-toggle:hover,
+.menu-close:hover,
+.wallet-button:hover,
+.text-button:hover,
+.audio-controls > button:hover,
+.filters > button:hover,
+.bulk-toolbar button:not(:disabled):hover,
+.submit-button:not(:disabled):hover,
+.equip-button:hover,
+.sell-button:hover,
+.secondary-button:hover,
+.verify-button:hover,
+.modal-primary:hover,
+.modal-secondary:hover,
+.result-actions button:hover,
+.catalog-tabs > button:hover,
+.deposit-amounts > button:hover,
+.slot-pick:hover,
+.rotate-button:hover,
+.help-link:hover {
+  transform: translateY(-1px);
+  border-color: var(--game-cyan);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 4px 0 #07090c, 0 0 14px rgba(120,216,232,.14);
+  filter: brightness(1.08);
+}
+
+.menu-toggle:active,
+.menu-close:active,
+.wallet-button:active,
+.text-button:active,
+.audio-controls > button:active,
+.filters > button:active,
+.bulk-toolbar button:not(:disabled):active,
+.submit-button:not(:disabled):active,
+.equip-button:active,
+.sell-button:active,
+.secondary-button:active,
+.verify-button:active,
+.modal-primary:active,
+.modal-secondary:active,
+.result-actions button:active,
+.catalog-tabs > button:active,
+.deposit-amounts > button:active,
+.slot-pick:active,
+.rotate-button:active,
+.help-link:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,.42), 0 1px 0 #07090c;
+}
+
+.wallet-button,
+.submit-button,
+.modal-primary,
+.bulk-toolbar #sell-selected,
+.bulk-toolbar #sell-all {
+  border-color: #ff766d #b92725 #681513;
+  color: #fff;
+  background: linear-gradient(180deg, #ff655c, #c9322f 56%, #8c1c1a);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 3px 0 #4e0f0e, 0 0 14px rgba(255,73,63,.16);
+}
+
+.filters > button.active,
+.catalog-tabs > button.active,
+.audio-controls > button[aria-pressed="true"] {
+  border-color: #9cf0c0 #348c61 #17452e;
+  color: #07150d;
+  background: linear-gradient(180deg, #b9f5cc, #68c88e 60%, #3e9565);
+  box-shadow: inset 0 1px rgba(255,255,255,.42), 0 3px 0 #17452e, 0 0 12px rgba(158,232,180,.2);
+  text-shadow: none;
+}
+
+button:disabled {
+  filter: saturate(.25) brightness(.62);
+  box-shadow: inset 0 1px rgba(255,255,255,.04), 0 2px 0 #08090c;
+}
+
+/* The red draw control keeps its real 3D canvas, mounted in a tactile cabinet deck. */
+.red-button-control {
+  position: relative;
+  padding: 19px 22px 16px;
+  border: 1px solid #545c67;
+  border-bottom-color: #080a0d;
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.025) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg, #252b34, #101319);
+  box-shadow: inset 0 1px rgba(255,255,255,.13), inset 0 -4px #080a0e, 0 7px 0 #050609, 0 0 28px rgba(255,61,53,.1);
+}
+
+.red-button-control::before,
+.red-button-control::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  width: 7px;
+  height: 7px;
+  border: 2px solid #080a0e;
+  border-radius: 50%;
+  background: #737c87;
+  box-shadow: inset 1px 1px rgba(255,255,255,.28);
+}
+
+.red-button-control::before { left: 13px; }
+.red-button-control::after { right: 13px; }
+
+.draw-cost,
+.draw-status {
+  padding: 5px 8px;
+  border: 1px solid #323943;
+  border-radius: 6px;
+  background: #090c10;
+  box-shadow: inset 0 1px 3px #000;
+}
+
+.draw-status {
+  color: var(--game-mint);
+  text-shadow: 0 0 8px rgba(158,232,180,.5);
+}
+
+/* Inventory cards read as collectible game items, not plain content cards. */
+.inventory-toolbar {
+  padding: 12px;
+  border: 1px solid #343c48;
+  border-radius: 10px;
+  background: rgba(9,12,17,.82);
+  box-shadow: inset 0 1px rgba(255,255,255,.05), 0 4px 0 #07090c;
+}
+
+.bulk-toolbar {
+  border-radius: 10px;
+}
+
+.bulk-select-all {
+  padding: 8px 11px;
+  border: 1px solid #3d4653;
+  border-radius: 8px;
+  background: #11161d;
+}
+
+.bulk-select-all input,
+.part-select input {
+  accent-color: var(--game-red);
+}
+
+.part-card {
+  position: relative;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--rarity, #687180) 54%, #29303a);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--rarity, #687180) 9%, transparent), transparent 42%),
+    linear-gradient(180deg, #1b2028, #101319);
+  box-shadow: inset 0 1px rgba(255,255,255,.08), 0 5px 0 #07090c, 0 10px 22px rgba(0,0,0,.2);
+  transition: transform .12s steps(2, end), border-color .12s, box-shadow .12s;
+}
+
+.part-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--rarity, #69717c);
+  box-shadow: 0 0 14px var(--aura, transparent);
+}
+
+.part-card::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid var(--rarity, #69717c);
+  border-right: 2px solid var(--rarity, #69717c);
+  opacity: .75;
+  pointer-events: none;
+}
+
+.part-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--rarity, #7a8390);
+  box-shadow: inset 0 1px rgba(255,255,255,.1), 0 7px 0 #07090c, 0 13px 28px rgba(0,0,0,.32), 0 0 18px var(--aura, transparent);
+}
+
+.part-card.bulk-selected,
+.part-card:has(.part-select input:checked) {
+  outline: 2px solid var(--game-cyan);
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 1px #07151a, 0 5px 0 #07090c, 0 0 20px rgba(120,216,232,.32);
+}
+
+.part-art {
+  border: 1px solid #333c48;
+  background-color: #0c1016;
+  background-image:
+    linear-gradient(45deg, rgba(255,255,255,.025) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.025) 75%),
+    linear-gradient(45deg, rgba(255,255,255,.025) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.025) 75%),
+    radial-gradient(circle at 50% 42%, var(--aura, rgba(255,255,255,.03)), transparent 64%);
+  background-position: 0 0, 8px 8px, 0 0;
+  background-size: 16px 16px, 16px 16px, 100% 100%;
+  box-shadow: inset 0 0 18px rgba(0,0,0,.4);
+}
+
+.equip-slot,
+.ticket-number {
+  border-color: #465160;
+  background: linear-gradient(180deg, #202630, #10141a);
+  box-shadow: inset 0 1px rgba(255,255,255,.08), inset 0 -2px #080a0e, 0 3px 0 #07090c;
+}
+
+.equip-slot.equipped,
+.ticket-number.filled {
+  border-color: #be8b33;
+  box-shadow: inset 0 1px rgba(255,255,255,.11), 0 3px 0 #503811, 0 0 12px rgba(255,224,113,.18);
+}
+
+/* Sidebar and current location behave like a cabinet navigation screen. */
+.sidebar {
+  border-right-color: #343c48;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 5px),
+    linear-gradient(90deg, rgba(255,73,63,.035), transparent 34%),
+    linear-gradient(180deg, rgba(17,20,26,.97), rgba(9,11,15,.98));
+  box-shadow: 8px 0 24px rgba(0,0,0,.32), inset -1px 0 rgba(255,255,255,.04);
+}
+
+.nav-item {
+  border: 1px solid transparent;
+  border-left-width: 3px;
+}
+
+.nav-item:hover {
+  border-color: #38414e;
+  background: linear-gradient(90deg, rgba(120,216,232,.1), rgba(120,216,232,.015));
+  transform: translateX(2px);
+}
+
+.nav-item.active {
+  border-color: #7c302e #391818 #391818 var(--game-red);
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 2px, transparent 2px 7px),
+    linear-gradient(90deg, rgba(255,73,63,.22), rgba(255,73,63,.055));
+  box-shadow: inset 0 1px rgba(255,255,255,.06), 0 4px 0 #07090c, 0 0 18px rgba(255,73,63,.1);
+}
+
+.nav-item.active .nav-indicator {
+  width: 8px;
+  height: 8px;
+  background: var(--game-red);
+  box-shadow: 0 0 11px rgba(255,81,72,.8);
+  animation: game-led-pulse 1.6s steps(2, end) infinite;
+}
+
+.audio-controls {
+  border-left: 3px solid var(--game-cyan);
+}
+
+.audio-bars i {
+  box-shadow: 0 0 7px rgba(158,232,180,.5);
+}
+
+dialog {
+  border: 1px solid #576171;
+  background:
+    linear-gradient(var(--game-red), var(--game-red)) 10px 10px / 14px 2px no-repeat,
+    linear-gradient(var(--game-red), var(--game-red)) 10px 10px / 2px 14px no-repeat,
+    linear-gradient(180deg, #1b2029, #0e1117);
+  box-shadow: 0 0 0 2px #080a0e, 0 10px 0 #050609, 0 24px 80px rgba(0,0,0,.78), 0 0 40px rgba(255,73,63,.1);
+}
+
+.toast {
+  border-color: #687484;
+  background: linear-gradient(180deg, #242b35, #11151c);
+  box-shadow: inset 0 1px rgba(255,255,255,.1), 0 5px 0 #07090c, 0 14px 30px rgba(0,0,0,.4);
+}
+
+@keyframes game-led-pulse {
+  0%, 72% { opacity: 1; filter: brightness(1.08); }
+  73%, 100% { opacity: .48; filter: brightness(.72); }
+}
+
+@media (max-width: 760px) {
+  .panel,
+  .stat-strip,
+  .audio-controls,
+  .bulk-toolbar,
+  .fairness-summary,
+  .proof-info,
+  .hash-box {
+    box-shadow: 0 0 0 1px var(--game-inset), inset 0 1px rgba(255,255,255,.07), 0 4px 0 var(--game-drop);
+  }
+
+  .panel-heading,
+  .section-heading {
+    padding-inline: 12px;
+  }
+
+  .red-button-control {
+    padding: 16px 12px 13px;
+  }
+
+  .part-card:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-heading::before,
+  .section-heading::before,
+  .nav-item.active .nav-indicator {
+    animation: none;
+  }
+
+  .part-card,
+  .menu-toggle,
+  .menu-close,
+  .wallet-button,
+  .text-button,
+  .audio-controls > button,
+  .filters > button,
+  .bulk-toolbar button,
+  .submit-button,
+  .equip-button,
+  .sell-button,
+  .secondary-button,
+  .verify-button,
+  .modal-primary,
+  .modal-secondary,
+  .result-actions button,
+  .catalog-tabs > button,
+  .deposit-amounts > button,
+  .slot-pick,
+  .rotate-button,
+  .help-link {
+    transition: none;
+  }
+}
