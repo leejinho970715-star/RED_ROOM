@@ -480,6 +480,24 @@ dialog {
   .part-card:hover {
     transform: none;
   }
+
+  .stat-strip > div:nth-child(3)::before {
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-strip > div {
+    min-height: 136px;
+  }
+
+  .stat-strip > div + div {
+    border-top: 1px solid #303845;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
