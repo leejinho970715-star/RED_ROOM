@@ -1,4 +1,12 @@
 /* RED ROOM — pixel arcade UI layer */
+.page-intro .intro-guide {
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: #eaf8ff;
+}
+
 :root {
   --game-red: #ff5148;
   --game-orange: #ff9f43;

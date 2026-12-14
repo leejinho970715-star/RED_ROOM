@@ -64,7 +64,7 @@
 <div id="menu-backdrop" class="menu-backdrop" hidden aria-hidden="true"></div><div class="app-shell">
  <header class="topbar"><div class="topbar-leading"><button id="menu-toggle" class="menu-toggle" aria-label="Close menu" aria-controls="side-menu" aria-expanded="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>MENU</span></button><div class="breadcrumb"><span>PLAYGROUND</span><span>/</span><strong id="breadcrumb">GACHA ARCADE</strong></div></div><div class="header-actions"><span class="network"><span class="status-dot"></span>LOCAL DEMO</span><button class="wallet-button" data-action="wallet"><svg><use href="#i-wallet"/></svg><span id="wallet-label">CONNECT WALLET</span></button></div></header>
  <main>
-  <section class="page-intro"><div><div class="eyebrow"><span></span> THE LAST ARCADE ON EARTH</div><h1>어둠 속, 당신의 다음 기회<span>.</span></h1><p>버튼을 누르고, 파츠를 모으고, 당신만의 운명을 조립하세요.</p></div><div class="intro-coordinate">37°33′ N / 126°58′ E<br><span>UNDERGROUND · SEOUL</span></div></section>
+  <section class="page-intro"><div><div class="eyebrow"><span></span> THE LAST ARCADE ON EARTH</div><h1>어둠 속, 당신의 다음 기회<span>.</span></h1><p>버튼을 누르고, 파츠를 모으고, 당신만의 운명을 조립하세요.</p><button class="text-button intro-guide" type="button" data-action="help" aria-haspopup="dialog" aria-controls="modal"><svg aria-hidden="true"><use href="#i-help"/></svg>게임 설명서</button></div><div class="intro-coordinate">37°33′ N / 126°58′ E<br><span>UNDERGROUND · SEOUL</span></div></section>
   <section class="audio-controls" aria-label="게임 오디오 설정">
    <div class="audio-track"><svg aria-hidden="true"><use href="#i-sound"/></svg><div><strong>UNDERGROUND RADIO</strong><small id="audio-status" role="status">CLICK TO START AUDIO</small></div><span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
    <button id="bgm-toggle" aria-pressed="true" aria-label="배경 음악 끄기">BGM ON</button><button id="sfx-toggle" aria-pressed="true" aria-label="효과음 끄기">SFX ON</button>
@@ -87,7 +87,7 @@
   <footer class="page-footer"><div><span class="footer-r">R.</span><span>IN THE DARK, WE STILL PLAY.</span></div><span>DEMO EXPERIENCE <i>·</i> 실제 자산을 사용하지 않습니다.</span><button data-action="story">세계관 읽기 ↗</button></footer>
  </main>
 </div>
-<dialog id="modal"><div class="modal-top"><span id="modal-eyebrow">RED ROOM TERMINAL</span><button id="close-modal" aria-label="닫기">×</button></div><div id="modal-content"></div></dialog>
+<dialog id="modal" aria-labelledby="modal-eyebrow"><div class="modal-top"><span id="modal-eyebrow">RED ROOM TERMINAL</span><button id="close-modal" aria-label="닫기">×</button></div><div id="modal-content"></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script type="module" src="./app.js"></script>
 </body></html>
