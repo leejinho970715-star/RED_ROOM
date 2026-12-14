@@ -76,7 +76,7 @@ async function selectLook(look,announce=true){
     const item=LOOKS.find(l=>l.id===look.outfit);
     const image=await loadImage('./assets/'+item.asset);
     if(id!==requestId)return;
-    figure=image;state.look=cloneLook(look);if(category!=='all'&&!LOOK_GROUPS.find(g=>g.id===category).looks.includes(look.outfit))category='all';if(!state.visited.includes(look.outfit))state.visited.push(look.outfit);zoom=1;panX=panY=0;render();draw();persist();if(announce){audio.chime('change');toast(item.name+' 룩을 적용했어요.');}
+    figure=image;state.look=cloneLook(look);if(category!=='all'&&!LOOK_GROUPS.find(g=>g.id===category).looks.includes(look.outfit))category='all';if(!state.visited.includes(look.outfit))state.visited.push(look.outfit);setZoom(1);render();draw();persist();if(announce){audio.chime('change');toast(item.name+' 룩을 적용했어요.');}
   }catch{if(id===requestId){state.look=previous;toast('복장 이미지를 불러오지 못했어요. 다른 룩을 선택하거나 새로고침해주세요.');}}
   finally{if(id===requestId){pendingLook=null;loading=false;$('#loading').hidden=true;$('#save-look').disabled=!figure;$('#runway').disabled=!figure;}}
 }
@@ -116,11 +116,11 @@ function render(){
 }
 function showTab(tab){if(!['outfits','details'].includes(tab))return;for(const id of ['outfits','details'])$('#'+id+'-panel').hidden=id!==tab;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));}
 function setDetail(field,value){const next=cloneLook({... (pendingLook||state.look),[field]:value});if(!validLook(next))return;if(loading){selectLook(next);return;}state.look=next;render();draw();persist();audio.chime('change');}
-function setZoom(value){zoom=Math.max(1,Math.min(2.2,value));if(zoom===1)panX=panY=0;draw();}
+function setZoom(value){zoom=Math.max(1,Math.min(2.2,value));if(zoom===1)panX=panY=0;canvas.classList.toggle('is-zoomed',zoom>1);draw();}
 canvas.addEventListener('pointerdown',event=>{if(zoom===1)return;drag={x:event.clientX,y:event.clientY,px:panX,py:panY};canvas.setPointerCapture(event.pointerId);});
 canvas.addEventListener('pointermove',event=>{if(!drag)return;panX=Math.max(-canvas.clientWidth*.4,Math.min(canvas.clientWidth*.4,drag.px+event.clientX-drag.x));panY=Math.max(-canvas.clientHeight*.6,Math.min(canvas.clientHeight*.2,drag.py+event.clientY-drag.y));draw();});
 for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,()=>drag=null);
-canvas.addEventListener('keydown',event=>{if(['+','=','-','0','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)){event.preventDefault();if(event.key==='+'||event.key==='=')setZoom(zoom+.15);else if(event.key==='-')setZoom(zoom-.15);else if(event.key==='0'){zoom=1;panX=panY=0;draw();}else if(zoom>1){if(event.key==='ArrowLeft')panX-=20;if(event.key==='ArrowRight')panX+=20;if(event.key==='ArrowUp')panY-=20;if(event.key==='ArrowDown')panY+=20;draw();}}});
+canvas.addEventListener('keydown',event=>{if(['+','=','-','0','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)){event.preventDefault();if(event.key==='+'||event.key==='=')setZoom(zoom+.15);else if(event.key==='-')setZoom(zoom-.15);else if(event.key==='0')setZoom(1);else if(zoom>1){if(event.key==='ArrowLeft')panX-=20;if(event.key==='ArrowRight')panX+=20;if(event.key==='ArrowUp')panY-=20;if(event.key==='ArrowDown')panY+=20;draw();}}});
 function celebrate(score){
   const flash=document.createElement('div');flash.className='studio-flash';$('#stage').append(flash);setTimeout(()=>flash.remove(),650);
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -171,7 +171,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.spo
 $('#next-mission').addEventListener('click',()=>{state.mission=(state.mission+1)%MISSIONS.length;render();persist();audio.chime('change');});
 $('#runway').addEventListener('click',runway);
 $('#random-look').addEventListener('click',()=>{const accessory=ACCESSORIES[Math.floor(Math.random()*ACCESSORIES.length)].id,mood=MOODS[Math.floor(Math.random()*MOODS.length)].id;selectLook({outfit:LOOKS[Math.floor(Math.random()*LOOKS.length)].id,accessory,mood});});
-$('#zoom-in').addEventListener('click',()=>setZoom(zoom+.2));$('#zoom-out').addEventListener('click',()=>setZoom(zoom-.2));$('#reset-camera').addEventListener('click',()=>{zoom=1;panX=panY=0;draw();});
+$('#zoom-in').addEventListener('click',()=>setZoom(zoom+.2));$('#zoom-out').addEventListener('click',()=>setZoom(zoom-.2));$('#reset-camera').addEventListener('click',()=>setZoom(1));
 $('#reset-look').addEventListener('click',()=>{selectLook({...DEFAULT_LOOK});toast('기본 코디로 돌아왔어요. 스타와 룩북은 그대로 보관됩니다.');});
 $('#save-look').addEventListener('click',()=>{
   if(loading||!figure)return;
