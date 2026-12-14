@@ -7,7 +7,7 @@ import {celebrateDrop} from './fireworks.js';
 import {createNavigation} from './navigation.js';
 createNavigation();
 const $=s=>document.querySelector(s);
-const credits=n=>(n/COST).toLocaleString('ko-KR',{maximumFractionDigits:1});
+const credits=n=>(n/COST).toLocaleString('zh-CN',{maximumFractionDigits:1});
 const eth=n=>(n/1e6).toFixed(4);
 const pad=n=>String(n).padStart(2,'0');
 const storageKey='red-room-v2';
@@ -139,7 +139,7 @@ function rewardTable(){return `<h3 class="proof-title">奖励与中奖概率</h3
 function renderFairness(){
  $('#round-commit').textContent=state.round.commit;
  if(!$('#next-commit-full'))$('#round-commit').insertAdjacentHTML('afterend','<p class="next-commit-label">下次抽取种子承诺 · 按钮按下前已固定.</p><div class="hash-box" id="next-commit-full"></div>');$('#next-commit-full').textContent=state.nextGacha.commit;
- $('#proof-list').innerHTML=state.proofs.length?state.proofs.slice(0,20).map(p=>`<div class="proof-row"><div class="proof-row-header"><span>${nameFor(p)} · ${pad(p.number)} · ${RARITIES[p.rarity].label}</span><span>${new Date(p.time).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})}</span></div><div class="hash-box">COMMIT: ${p.commit}<br>REVEAL: ${p.seed}</div><button class="verify-button" data-verify="${p.id}">用种子重新验证</button></div>`).join(''):'<div class="empty-state">还没有抽取记录，按红色按钮开始.</div>';
+ $('#proof-list').innerHTML=state.proofs.length?state.proofs.slice(0,20).map(p=>`<div class="proof-row"><div class="proof-row-header"><span>${nameFor(p)} · ${pad(p.number)} · ${RARITIES[p.rarity].label}</span><span>${new Date(p.time).toLocaleString('zh-CN',{timeZone:'Asia/Seoul'})}</span></div><div class="hash-box">COMMIT: ${p.commit}<br>REVEAL: ${p.seed}</div><button class="verify-button" data-verify="${p.id}">用种子重新验证</button></div>`).join(''):'<div class="empty-state">还没有抽取记录，按红色按钮开始.</div>';
 }
 function exportProofs(){const {seed,...round}=state.round;const payload={notice:'Browser-local demo. Not on-chain or independently guaranteed. Algorithm: SHA-256 rejection sampling.',rarities:RARITIES,proofs:state.proofs,nextGachaCommit:state.nextGacha.commit,history:state.history,round:{...round,...(round.result?{seed}:{})}};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='red-room-proofs.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500);}
 document.addEventListener('click',async e=>{
