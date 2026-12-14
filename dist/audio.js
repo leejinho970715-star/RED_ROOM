@@ -72,7 +72,7 @@ export function createGameAudio(){
    noise(t,.035,.12,2600);tone(330,t,.09,.12,'square');tone(660,t+.075,.2,.13);tone(990,t+.14,.23,.065,'sine');
   }else if(kind==='unequip'){
    tone(620,t,.08,.08);tone(310,t+.075,.15,.09);
-  }else if(kind==='sell'||kind==='deposit'){
+  }else if(kind==='sell'){
    [523,784,1047].forEach((f,i)=>tone(f,t+i*.065,.17,.085));
   }else if(kind==='error'){
    tone(180,t,.11,.09,'sawtooth',130);tone(130,t+.13,.14,.08,'sawtooth',95);

@@ -1,10 +1,11 @@
 import {LOOKS,LOOK_GROUPS,ACCESSORIES,MOODS,MISSIONS,DEFAULT_LOOK,validLook,cloneLook,restoreLook,evaluateLook,rewardForResult} from './rules.js';
 import {createStudioAudio} from './audio.js';
 import {REACTIONS} from './reactions.js';
+import {studioDay,lineup,judgeSpotlight,restoreSpotlight} from './spotlight.js';
 const $=selector=>document.querySelector(selector);
 const canvas=$('#model-canvas'),ctx=canvas.getContext('2d');
 const storageKey='seoul-studio-v1',imageCache=new Map();
-let state={look:{...DEFAULT_LOOK},mission:0,stars:0,rewards:{},visited:['everyday'],cleared:[],album:[]};
+let state={look:{...DEFAULT_LOOK},mission:0,stars:0,rewards:{},visited:['everyday'],cleared:[],album:[],spotlight:restoreSpotlight(null,studioDay())};
 try {
   const saved=JSON.parse(localStorage.getItem(storageKey));
   const savedLook=restoreLook(saved?.look);
@@ -15,12 +16,20 @@ try {
     state.stars=Object.values(state.rewards).reduce((sum,value)=>sum+value,0);
     state.visited=Array.isArray(saved.visited)?LOOKS.filter(l=>saved.visited.includes(l.id)).map(l=>l.id):['everyday'];
     state.cleared=Array.isArray(saved.cleared)?MISSIONS.filter(m=>saved.cleared.includes(m.id)).map(m=>m.id):[];
+    state.spotlight=restoreSpotlight(saved.spotlight,studioDay());
     state.album=Array.isArray(saved.album)?saved.album.filter(a=>restoreLook(a?.look)&&Number.isFinite(a.score)&&a.score>=0&&a.score<=100&&MISSIONS.some(m=>m.id===a.mission)).slice(0,12).map(a=>({...a,look:restoreLook(a.look)})):[];
   }
 }catch{}
 let figure,background,zoom=1,panX=0,panY=0,requestId=0,toastTimer,drag=null,loading=false,runwayBusy=false,category='all';
 let pendingLook=null;
+let dailyMode=false,dailyIndex=0;
 const audio=createStudioAudio();
+function syncDaily(){
+  const today=studioDay();
+  if(state.spotlight.day===today)return;
+  state.spotlight=restoreSpotlight(null,today);
+  dailyIndex=0;
+}
 function toast(text){$('#status').textContent=text;$('#status').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#status').classList.remove('show'),3200);}
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{toast('브라우저 저장 공간이 부족해요. 이미지 저장으로 룩을 간직해주세요.');}}
 function loadImage(path){if(!imageCache.has(path))imageCache.set(path,new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>{imageCache.delete(path);reject(new Error('Image failed'));};image.src=path;}));return imageCache.get(path);}
@@ -72,11 +81,13 @@ async function selectLook(look,announce=true){
   finally{if(id===requestId){pendingLook=null;loading=false;$('#loading').hidden=true;$('#save-look').disabled=!figure;$('#runway').disabled=!figure;}}
 }
 function render(){
+  syncDaily();
   const gridScroll=$('#outfit-grid').scrollTop;
   const focused=document.activeElement;
   const focusKey=['look','accessory','mood'].find(key=>focused?.dataset?.[key]);
   const focusValue=focusKey?focused.dataset[focusKey]:null;
-  const selected=LOOKS.find(l=>l.id===state.look.outfit),mission=MISSIONS[state.mission];
+  const playlist=lineup(state.spotlight.day),mission=dailyMode?playlist[dailyIndex]:MISSIONS[state.mission];
+  const selected=LOOKS.find(l=>l.id===state.look.outfit);
   const group=LOOK_GROUPS.find(g=>g.id===category),visible=category==='all'?LOOKS:LOOKS.filter(l=>group.looks.includes(l.id));
   $('#outfit-filters').innerHTML=LOOK_GROUPS.map(g=>`<button data-category="${g.id}" aria-pressed="${g.id===category}">${g.name}</button>`).join('');
   $('#filter-count').textContent=`${visible.length} / ${LOOKS.length} LOOKS · 복장을 눌러 바로 갈아입기`;
@@ -86,6 +97,18 @@ function render(){
   $('#accessory-options').innerHTML=ACCESSORIES.map(a=>`<button data-accessory="${a.id}" aria-pressed="${a.id===state.look.accessory}"><span>${a.name}</span><small>${a.detail}</small></button>`).join('');
   $('#background-options').innerHTML=MOODS.map(m=>`<button data-mood="${m.id}" aria-pressed="${m.id===state.look.mood}"><span>${m.name}</span><small>${m.detail}</small></button>`).join('');
   $('#mission-name').textContent=mission.name;$('#mission-copy').textContent=mission.copy;$('#mission-tags').innerHTML=mission.tags.map(t=>`<span>${t}</span>`).join('');
+  $('#classic-mode').setAttribute('aria-pressed',String(!dailyMode));$('#daily-mode').setAttribute('aria-pressed',String(dailyMode));
+  $('#challenge-heading').textContent=dailyMode?'DAILY RUNWAY':'STYLE CHALLENGE';
+  $('#next-mission').hidden=dailyMode;
+  const requirement=$('#daily-requirement'),rounds=$('#daily-rounds');
+  requirement.hidden=rounds.hidden=!dailyMode;
+  if(dailyMode){
+    requirement.textContent=mission.twist.briefing;
+    rounds.innerHTML=playlist.map((brief,index)=>{
+      const score=state.spotlight.scores[brief.id];
+      return `<button type="button" data-daily="${index}" aria-pressed="${index===dailyIndex}"><span>의뢰 ${index+1}</span><strong>${score===undefined?'미도전':score+'점'}${score>=75?' ✓':''}</strong></button>`;
+    }).join('');
+  }
   $('#style-stars').textContent='✦ '+state.stars+' STYLE STARS';$('#badge-count').textContent=state.visited.length+` / ${LOOKS.length} 룩 발견`;$('#album-count').textContent=state.album.length+' / 12 LOOKS';$('#album-empty').hidden=!!state.album.length;
   $('#earned-badges').innerHTML=`<span class="${state.visited.length===LOOKS.length?'unlocked':''}">✧ LOOK EXPLORER ${state.visited.length}/${LOOKS.length}</span><span class="${state.cleared.length===5?'unlocked':''}">✧ MISSION MASTER ${state.cleared.length}/5</span><span class="${state.stars>=9?'unlocked':''}">✧ GOLD FRAME ${Math.min(state.stars,9)}/9</span>`;
   $('#album-grid').innerHTML=state.album.map((a,index)=>{const l=LOOKS.find(l=>l.id===a.look.outfit);return `<button class="album-card" data-album="${index}" aria-label="${l.name} 룩북 다시 입기"><img src="./assets/${l.asset}" alt="${l.name}" loading="lazy"><strong>${l.name}</strong><small>${a.grade} · ${a.score}점</small></button>`;}).join('');
@@ -105,11 +128,26 @@ function celebrate(score){
   for(let i=0;i<count;i++){const piece=document.createElement('i');piece.className='confetti-piece';piece.style.cssText=`--x:${Math.random()*100}vw;--color:${['#c8a4df','#e5c186','#ebabbf','#b4c8ac'][i%4]};--time:${2+Math.random()*1.6}s;--delay:${Math.random()*.7}s;--drift:${Math.random()*180-90}px;--turn:${Math.random()*720-360}deg`;document.body.append(piece);setTimeout(()=>piece.remove(),5000);}
 }
 function runway(){
-  if(loading||runwayBusy)return;runwayBusy=true;const mission=MISSIONS[state.mission],result=evaluateLook(state.look,mission.id),reward=rewardForResult(state.rewards,mission.id,result.score);
-  $('#result-modal .result-top>span').textContent='RUNWAY REVIEW';
-  state.rewards[mission.id]=reward.total;state.stars+=reward.earned;if(result.success&&!state.cleared.includes(mission.id))state.cleared.push(mission.id);
+  if(loading||runwayBusy)return;
+  if(dailyMode&&state.spotlight.day!==studioDay()){render();toast('새로운 오늘의 런웨이가 열렸어요. 의뢰를 확인해 주세요.');return;}
+  runwayBusy=true;
+  const mission=dailyMode?lineup(state.spotlight.day)[dailyIndex]:MISSIONS[state.mission];
+  const result=dailyMode?judgeSpotlight(state.look,mission):evaluateLook(state.look,mission.id);
+  const reward=dailyMode?null:rewardForResult(state.rewards,mission.id,result.score);
+  $('#result-modal .result-top>span').textContent=dailyMode?'DAILY RUNWAY REVIEW':'RUNWAY REVIEW';
+  if(dailyMode)state.spotlight.scores[mission.id]=Math.max(state.spotlight.scores[mission.id]??0,result.score);
+  else{
+    state.rewards[mission.id]=reward.total;state.stars+=reward.earned;
+    if(result.success&&!state.cleared.includes(mission.id))state.cleared.push(mission.id);
+  }
   const look=cloneLook(state.look);state.album.unshift({look,mission:mission.id,score:result.score,grade:result.grade,time:Date.now()});state.album=state.album.slice(0,12);persist();render();draw();celebrate(result.score);audio.chime('runway');
   const reaction=REACTIONS[result.grade];
+  if(dailyMode){
+    const cleared=Object.values(state.spotlight.scores).filter(score=>score>=75).length;
+    const tip=result.met?'복장, 소품, 무드를 조정해 최고 점수에 도전해 보세요.':`추가 조건을 맞춰보세요. ${result.required}`;
+    $('#result-content').innerHTML=`<div class="runway-reaction reaction-${result.grade.toLowerCase()}"><img src="./assets/${reaction.asset}" alt="${reaction.name}"><p>“${reaction.message}”</p></div><div class="score-display"><strong>${result.grade}</strong><span>${result.score} / 100 POINTS</span><h2>${cleared===3?'오늘의 런웨이 완료!':mission.name}</h2><p>${tip}</p></div><div class="score-lines"><div><span>복장 / 소품 / 무드</span><b>${result.outfit} / ${result.accessory} / ${result.mood}</b></div><div><span>추가 조건</span><b>${result.met?'달성':'미달성'}</b></div><div><span>의뢰 최고 점수</span><b>${state.spotlight.scores[mission.id]}점</b></div><div><span>오늘 성공</span><b>${cleared} / 3</b></div></div>`;
+    $('#result-modal').showModal();setTimeout(()=>runwayBusy=false,500);return;
+  }
   const tips=[];if(result.outfit<70)tips.push('미션 태그와 가까운 복장을 골라보세요.');if(result.accessory<20)tips.push('액세서리의 분위기를 바꿔보세요.');if(result.mood<10)tips.push('장면에 맞는 스튜디오 무드를 골라보세요.');
   const badge=[state.visited.length===LOOKS.length?'LOOK EXPLORER':'',state.cleared.length===5?'MISSION MASTER':''].filter(Boolean).map(b=>' / '+b).join('');
   $('#result-content').innerHTML=`<div class="runway-reaction reaction-${result.grade.toLowerCase()}"><img src="./assets/${reaction.asset}" alt="${reaction.name}"><p>“${reaction.message}”</p></div><div class="score-display"><strong>${result.grade}</strong><span>${result.score} / 100 POINTS</span><h2>${result.score>=90?'스튜디오의 새로운 뮤즈!':result.success?'오늘의 미션을 완성했어요!':'새로운 조합을 찾아볼까요?'}</h2><p>${tips.join(' ')||'복장, 액세서리, 무드가 미션과 잘 어울려요.'}</p></div><div class="score-lines"><div><span>복장과 상황의 어울림</span><b>${result.outfit} / 70</b></div><div><span>액세서리 포인트</span><b>${result.accessory} / 20</b></div><div><span>스튜디오 무드</span><b>${result.mood} / 10</b></div><div><span>이번에 받은 스타일 스타</span><b>+${reward.earned} ✦</b></div></div><p class="result-note">${reward.earned?'같은 미션은 최대 3개의 스타를 받을 수 있어요.':'이 미션의 스타는 이미 받았어요. 다른 미션에 도전해보세요.'}${state.stars>=9?' 골드 포토 프레임을 해금했어요!':''}${badge}</p>`;
@@ -124,8 +162,12 @@ document.addEventListener('click',event=>{
   if(button.dataset.accessory){setDetail('accessory',button.dataset.accessory);return;}
   if(button.dataset.mood){setDetail('mood',button.dataset.mood);return;}
   if(button.dataset.tab){showTab(button.dataset.tab);return;}
+  if(button.dataset.daily!==undefined){dailyIndex=Number(button.dataset.daily);render();document.querySelector(`[data-daily="${dailyIndex}"]`)?.focus();return;}
   if(button.dataset.album!==undefined){const entry=state.album[Number(button.dataset.album)];if(entry){showTab('outfits');selectLook(cloneLook(entry.look));$('#stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});}return;}
 });
+$('#classic-mode').addEventListener('click',()=>{dailyMode=false;render();});
+$('#daily-mode').addEventListener('click',()=>{dailyMode=true;render();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.spotlight.day!==studioDay())render();});
 $('#next-mission').addEventListener('click',()=>{state.mission=(state.mission+1)%MISSIONS.length;render();persist();audio.chime('change');});
 $('#runway').addEventListener('click',runway);
 $('#random-look').addEventListener('click',()=>{const accessory=ACCESSORIES[Math.floor(Math.random()*ACCESSORIES.length)].id,mood=MOODS[Math.floor(Math.random()*MOODS.length)].id;selectLook({outfit:LOOKS[Math.floor(Math.random()*LOOKS.length)].id,accessory,mood});});

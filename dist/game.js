@@ -11,7 +11,8 @@ export const RARITIES = [
 ];
 export const BASE_NAMES = ['센서 헤드','섀시','그리퍼 L','그리퍼 R','레그 L','레그 R','리액터 팩','시그널 기어'];
 export const CATALOG = RARITIES.flatMap((r,rarity)=>SLOTS.map((s,slot)=>({typeId:`${rarity}-${slot}`,slot,rarity})));
-export const COST = 1000; // integer micro-ETH; demo only
+export const COST = 1000; // Saved balances use 1,000 internal units per credit.
+export const FREE_CREDITS = 24 * COST;
 export const REWARDS = {0:0,1:0,2:0,3:3000,4:10000,5:100000,6:500000,7:1500000,8:12840000};
 export const randomSeed = () => Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
 export async function sha256(value){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value))),b=>b.toString(16).padStart(2,'0')).join('');}
@@ -62,5 +63,5 @@ export async function verifyLottery(proof){return await sha256(proof.seed)===pro
 export async function newRound(id=42){const seed=randomSeed();return {id,seed,commit:await sha256(seed),expires:Date.now()+4*60*60*1000,ticket:null,result:null};}
 export async function initialState(){
  const inventory=Array.from({length:8},(_,slot)=>({id:`starter-${slot}`,slot,number:[7,23,12,38,45,19,31,4][slot],rarity:[4,2,0,1,0,3,2,5][slot],starter:true}));
- return {version:1,balance:24000,inventory,equipped:inventory.map((p,i)=>i<5?p.id:null),proofs:[],round:await newRound(),history:[]};
+ return {version:1,balance:FREE_CREDITS,inventory,equipped:inventory.map((p,i)=>i<5?p.id:null),proofs:[],round:await newRound(),history:[]};
 }

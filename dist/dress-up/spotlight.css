@@ -1,0 +1,7 @@
+.challenge-tabs,.daily-rounds{display:grid;gap:8px;margin-bottom:14px}
+.challenge-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.daily-rounds{grid-template-columns:repeat(3,minmax(0,1fr))}
+.challenge-tabs button,.daily-rounds button{min-height:44px;display:grid;place-content:center;gap:2px;padding:6px 4px;border:1px solid #ad76cd;border-bottom:3px solid #ad76cd;border-radius:8px;background:#fff5ff;color:#5c266e;text-align:center;font:inherit;font-size:14px;line-height:1.22;cursor:pointer}
+.challenge-tabs button[aria-pressed="true"],.daily-rounds button[aria-pressed="true"]{background:#6b397e;color:#fff;border-color:#542363}
+.daily-rounds span{font-size:13px}
+.mission-card .daily-requirement{color:#5c266e;background:#fae2fd;border-inline-start:3px solid #b77fc6;padding:8px 12px;margin:7px 0 12px;font-weight:650}
