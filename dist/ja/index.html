@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0d11">
+  <meta name="description" content="暗闇に灯るひとつの楽しみ. RED ROOMの 3D ガチャマシンでオリジナルの 2D 56種のピクセルロボパーツを集め、運命を組み立てよう.">
+  <title>RED ROOM — 運命を組み立てる</title>
+  <link rel="canonical" href="https://leejinho970715-star.github.io/RED_ROOM/ja/">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="RED ROOM">
+  <meta property="og:title" content="RED ROOM — 運命を組み立てる">
+  <meta property="og:description" content="光る赤いボタンで56種のピクセルパーツを集める無料ガチャアーケード.">
+  <meta property="og:url" content="https://leejinho970715-star.github.io/RED_ROOM/ja/">
+  <meta property="og:image" content="https://leejinho970715-star.github.io/RED_ROOM/assets/og-red-room-v1.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="ピクセルの地下室の RED ROOM タイトル、オレンジのロボットと光る赤ボタン">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RED ROOM — 運命を組み立てる">
+  <meta name="twitter:description" content="光る赤ボタンを押して56種のパーツを集めるガチャデモ.">
+  <meta name="twitter:image" content="https://leejinho970715-star.github.io/RED_ROOM/assets/og-red-room-v1.png">
+  <meta name="twitter:image:alt" content="RED ROOM ピクセルの地下室、ロボット、光るガチャ">
+  <link rel="preload" as="image" href="./assets/dystopian-basement.png">
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./collection.css"><link rel="stylesheet" href="./polish.css"><link rel="stylesheet" href="./illustration.css"><link rel="stylesheet" href="./environment.css"><link rel="stylesheet" href="./red-button.css"><link rel="stylesheet" href="./audio.css"><link rel="stylesheet" href="./reveal-collection.css"><link rel="stylesheet" href="./readability.css"><link rel="stylesheet" href="./navigation.css"><link rel="stylesheet" href="./button-fit.css"><link rel="stylesheet" href="./game-ui.css">
+<link data-locale-alternate rel="alternate" hreflang="ko" href="./"><link data-locale-alternate rel="alternate" hreflang="en" href="./en/"><link data-locale-alternate rel="alternate" hreflang="ja" href="./ja/"><link data-locale-alternate rel="alternate" hreflang="zh-CN" href="./zh/"><style data-locales>.language-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px max(10px,env(safe-area-inset-left));position:relative;z-index:30;color:#fff;background:#19162a;font:14px system-ui,sans-serif}.language-menu a{color:inherit;padding:5px 10px;text-decoration:none;border:1px solid #777187;border-radius:4px;white-space:nowrap}.language-menu [aria-current]{border-color:#aef2dc;color:#aef2dc}.language-menu a:focus-visible{outline:2px solid #fff}#game>.language-menu{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;background:#19162adf}#game:has(>#intro[hidden])>.language-menu{display:none} body:has(>#game)>.language-menu{display:none}</style></head>
+<body><nav class="language-menu" aria-label="Language"><a href="./" lang="ko" hreflang="ko">한국어</a><a href="./en/" lang="en" hreflang="en">English</a><a href="./ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="./zh/" lang="zh-CN" hreflang="zh-CN">简体中文</a></nav>
+<svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8zM3 8l9 5 9-5M12 13v9M7 5.8l9 5"/></symbol>
+ <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 3h8v7a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4M16 5h4v3a4 4 0 0 1-4 4M12 14v6M7 21h10"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM8 12l3 3 5-6"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 8c3 2 3 6 0 8M20 5c5 4 5 10 0 14"/></symbol>
+ <symbol id="i-eth" viewBox="0 0 24 24"><path d="m12 2 7 10-7 4-7-4zM5 14l7 8 7-8-7 4zM12 2v14M5 12l7-3 7 3"/></symbol>
+ <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3 10 14M10 4H4v16h16v-6"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 17h.1"/></symbol>
+</defs></svg>
+<aside class="sidebar" id="side-menu" aria-label="RED ROOM menu"><div class="sidebar-top"><button id="menu-close" class="menu-close" aria-label="Close menu"><span aria-hidden="true">×</span><span>CLOSE</span></button></div>
+ <a class="brand" href="./ja/#" aria-label="RED ROOM ホーム"><span class="brand-mark">R<span>■</span></span><span>RED<span>ROOM</span><small>UNDERGROUND LOTTERY</small></span></a>
+ <div class="sector"><span class="status-dot"></span> SECTOR 07 <span>//</span> B3</div>
+ <div class="nav-label">PLAYGROUND</div>
+ <nav aria-label="Main navigation">
+  <button class="nav-item active" data-nav="arcade" aria-current="page"><svg><use href="./ja/#i-grid"/></svg><span class="nav-name">GACHA ARCADE</span><span class="nav-indicator"></span></button>
+  <button class="nav-item" data-nav="inventory"><svg><use href="./ja/#i-box"/></svg><span class="nav-name">MY NFT PARTS</span><span id="nav-count" class="nav-badge">8</span></button>
+  <button class="nav-item" data-nav="results"><svg><use href="./ja/#i-trophy"/></svg><span class="nav-name">LOTTERY &amp; REWARDS</span></button>
+  <button class="nav-item" data-nav="fairness"><svg><use href="./ja/#i-shield"/></svg><span class="nav-name">FAIRNESS CHECK</span><small class="green-dot"></small></button>
+ </nav>
+ <div class="sidebar-bottom">
+  <div class="system-card"><span class="mini-tag">SYSTEM MESSAGE</span><p>世界が止まっても,<br>あなたの運命は続く.</p><span class="system-line"></span><small>KEEP THE RED LIGHT ON.</small></div>
+  <button class="help-link" data-action="help"><svg><use href="./ja/#i-help"/></svg>SURVIVOR GUIDE<svg><use href="./ja/#i-external"/></svg></button>
+  <div class="sidebar-footer"><span class="status-dot"></span> DEMO NETWORK <span>v.0.1</span></div>
+ </div>
+</aside>
+<div id="menu-backdrop" class="menu-backdrop" hidden aria-hidden="true"></div><div class="app-shell">
+ <header class="topbar"><div class="topbar-leading"><button id="menu-toggle" class="menu-toggle" aria-label="Close menu" aria-controls="side-menu" aria-expanded="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>MENU</span></button><div class="breadcrumb"><span>PLAYGROUND</span><span>/</span><strong id="breadcrumb">GACHA ARCADE</strong></div></div><div class="header-actions"><span class="network"><span class="status-dot"></span>FREE PLAY</span></div></header>
+ <main>
+  <section class="page-intro"><div><div class="eyebrow"><span></span> THE LAST ARCADE ON EARTH</div><h1>暗闇にある次のチャンス<span>.</span></h1><p>ボタンを押してパーツを集め、運命を組み立てよう.</p><button class="text-button intro-guide" type="button" data-action="help" aria-haspopup="dialog" aria-controls="modal"><svg aria-hidden="true"><use href="./ja/#i-help"/></svg>遊び方</button></div><div class="intro-coordinate">37°33′ N / 126°58′ E<br><span>UNDERGROUND · SEOUL</span></div></section>
+  <section class="audio-controls" aria-label="ゲーム音声設定">
+   <div class="audio-track"><svg aria-hidden="true"><use href="./ja/#i-sound"/></svg><div><strong>UNDERGROUND RADIO</strong><small id="audio-status" role="status">CLICK TO START AUDIO</small></div><span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+   <button id="bgm-toggle" aria-pressed="true" aria-label="BGMを切る">BGM ON</button><button id="sfx-toggle" aria-pressed="true" aria-label="効果音を切る">SFX ON</button>
+   <label class="audio-volume"><span>VOL</span><input id="audio-volume" aria-label="全体音量" type="range" min="0" max="100" value="45"><output id="audio-volume-value" for="audio-volume">45%</output></label>
+   <audio id="game-bgm" src="./assets/basement-signal-v1.wav" loop preload="none" hidden></audio>
+  </section>
+  <section class="stat-strip" aria-label="ゲーム状況"><div class="jackpot-stat"><span class="stat-label"><svg><use href="./ja/#i-trophy"/></svg>ラウンドのジャックポット</span><strong>12,840 <small>クレジット</small></strong><span class="stat-note">THE NEXT SURVIVOR COULD BE YOU.</span></div><div class="round-stat"><span class="stat-label">現在のラウンド</span><strong>#<span id="round-id">0042</span> <span class="live-badge">DEMO</span></strong><span class="stat-note">8個の番号・新しい運命</span></div><div class="countdown-stat"><span class="stat-label"><svg><use href="./ja/#i-clock"/></svg>次のラウンドまで</span><strong id="countdown">03<span>:</span>59<span>:</span>59</strong><span class="stat-note">デモの結果はすぐに表示</span></div><div class="balance-stat"><span class="stat-label">所持クレジット</span><div><strong><span id="balance">24</span> <small>クレジット</small></strong></div><span class="stat-note">不足時に無料補充</span></div></section>
+  <div id="arcade-view">
+   <section class="play-grid">
+    <div class="machine-panel panel"><div class="panel-heading"><div><span class="panel-index">01</span><h2>ガチャマシン</h2><span class="dim-tag">GACHA MACHINE</span></div><button class="text-button" data-action="odds"><svg><use href="./ja/#i-info"/></svg>確率を見る</button></div>
+     <div class="machine-scene" id="machine-scene"><canvas id="machine-canvas" aria-label="赤い照明の地下室にある立体ガチャ"></canvas><div class="scene-grain"></div><div class="scene-label"><span class="status-dot red"></span> TERMINAL_01 <small>ONLINE</small></div><div class="scene-right">NO SIGNAL<br><span>▰ ▰ ▰ ▱</span></div><div class="scene-commit" id="next-gacha-commit"></div><div class="scene-floor-label">YOUR DESTINY IS ONE PRESS AWAY.</div><div class="scene-fallback" hidden>地下ガチャの準備完了.</div></div>
+     <div class="machine-controls"><div class="controls-copy"><span class="terminal-line">&gt; AWAITING YOUR NEXT MOVE_</span><h3>ONE BUTTON.<br>ENDLESS POSSIBILITIES.</h3><p>56 PIXEL PARTS · NUMBERS 01–50</p></div><div class="red-button-control"><span class="draw-hint" aria-hidden="true">TAP / CLICK <b>↓</b></span><button class="draw-button" id="draw-button" aria-label="PUSH TO EXTRACT · 1 CREDIT PER DRAW" aria-describedby="draw-cost draw-status" title="Click to extract · Enter / Space"><canvas id="red-button-canvas" aria-hidden="true"></canvas></button><span class="draw-cost" id="draw-cost">1 DRAW · 1 CREDIT</span><span class="draw-status" id="draw-status" role="status" aria-live="polite">PRESS TO EXTRACT</span></div></div>
+    </div>
+    <div class="character-panel panel"><div class="panel-heading"><div><span class="panel-index">02</span><h2>自分のサバイバー</h2></div><span class="mint-tag">2D PIXEL ART</span></div><div class="character-subtitle">パーツを装着して8つの番号を完成させよう.</div><div class="character-stage"><div id="character-illustration"></div><div class="character-grid"></div><div id="equip-slots"></div><span class="character-caption">SURVIVOR #0001</span><button class="rotate-button" data-action="rotate" aria-label="キャラクターを左右反転">↔ <span>FLIP</span></button></div><div class="loadout"><div class="loadout-heading"><span>自分のくじ番号</span><span><b id="equipped-count">5</b> / 8 パーツ</span></div><div id="ticket-numbers" class="ticket-numbers"></div><button class="submit-button" id="submit-ticket" disabled>パーツを装着して組み合わせを完成<svg><use href="./ja/#i-arrow"/></svg></button><p class="loadout-note"><svg><use href="./ja/#i-shield"/></svg>8個の異なる番号で参加.</p></div></div>
+   </section>
+   <section class="inventory-section" id="inventory-section"><div class="section-heading"><div><span class="panel-index">03</span><h2>収集パーツ<span id="inventory-count">08</span></h2></div><div class="collection-actions"><button class="text-button" data-action="catalog">パーツ図鑑 <b>56</b><svg><use href="./ja/#i-box"/></svg></button><button class="text-button" data-nav="inventory">全パーツを表示<svg><use href="./ja/#i-arrow"/></svg></button></div></div><div class="inventory-toolbar"><div class="filters" id="part-filters"><button class="active" data-filter="all">すべて</button><button data-filter="head">ヘッド</button><button data-filter="body">ボディ</button><button data-filter="arms">アーム</button><button data-filter="legs">レッグ</button><button data-filter="gear">ギア</button></div><span class="collection-note"><span class="status-dot"></span> 7等級・8部位 · <b>56 TYPES</b></span></div><div class="bulk-toolbar" aria-label="パーツの選択と一括売却"><label class="bulk-select-all"><input type="checkbox" id="select-all-parts">すべて選択</label><div class="bulk-totals" role="status" aria-live="polite"><span id="bulk-count">0 / 8 選択</span><strong id="bulk-value">0 クレジット</strong></div><button id="clear-selection" disabled>選択解除</button><button id="sell-selected" disabled>選択分を売却</button><button id="sell-all">すべて売却</button><p class="bulk-scope-note">全選択・全売却はフィルターに関係なく全所持パーツが対象.</p></div><div class="parts-grid" id="parts-grid"></div><div id="empty-parts" class="empty-state" hidden>まだこの部位のパーツがありません。赤ボタンで引こう.</div></section>
+  </div>
+  <section class="results-view" id="results-view" hidden><div class="panel results-panel"><div class="section-heading"><div><span class="panel-index">02</span><h2>くじと報酬</h2></div><span class="mint-tag">DEMO ROUND</span></div><div id="results-content"></div></div></section>
+  <section class="fairness-view" id="fairness-view" hidden><div class="panel fairness-panel"><div class="section-heading"><div><span class="panel-index">04</span><h2>公開確率と検証可能な結果.</h2></div><span class="mint-tag">VERIFY, DON'T TRUST.</span></div><p class="fairness-intro">抽選前にシードの SHA-256 ハッシュを公開し、抽選後に元のシードを公開。同じシードで結果を再計算できます.</p><div class="fairness-summary"><div><span>番号抽選</span><strong>2.00%</strong><small>1–50 · 全番号が同確率</small></div><div><span>パーツ部位</span><strong>12.50%</strong><small>8部位・各部位は同確率</small></div><div><span>8番号すべて一致</span><strong>1 / 536,878,650</strong><small>順不同・重複のない8番号</small></div></div><div class="proof-info"><svg><use href="./ja/#i-info"/></svg><p>シードとクレジットはブラウザーに保存。公開シードで抽選を再現できます.</p></div><h3 class="proof-title">ラウンドシードコミット</h3><div class="hash-box" id="round-commit">シードハッシュを準備中…</div><h3 class="proof-title">ガチャ履歴</h3><div id="proof-list"></div><button class="secondary-button" id="export-proofs">検証履歴 JSON ダウンロード<svg><use href="./ja/#i-external"/></svg></button></div></section>
+  <footer class="page-footer"><div><span class="footer-r">R.</span><span>IN THE DARK, WE STILL PLAY.</span></div><span>DEMO EXPERIENCE <i>·</i> ゲーム内クレジットのみ.</span><button data-action="story">世界観を読む ↗</button></footer>
+ </main>
+</div>
+<dialog id="modal" aria-labelledby="modal-eyebrow"><div class="modal-top"><span id="modal-eyebrow">RED ROOM TERMINAL</span><button id="close-modal" aria-label="閉じる">×</button></div><div id="modal-content"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./ja/app.js?v=free-play-touch"></script>
+</body></html>
