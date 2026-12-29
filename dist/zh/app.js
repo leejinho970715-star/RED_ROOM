@@ -6,6 +6,7 @@ import {createGameAudio} from './audio.js';
 import {celebrateDrop} from './fireworks.js';
 import {createNavigation} from './navigation.js';
 createNavigation();
+const icon = name => `<svg aria-hidden="true" width="18" height="18"><use href="#i-${name}"/></svg>`;
 const $=s=>document.querySelector(s);
 const credits=n=>(n/COST).toLocaleString('zh-CN',{maximumFractionDigits:1});
 const eth=n=>(n/1e6).toFixed(4);
