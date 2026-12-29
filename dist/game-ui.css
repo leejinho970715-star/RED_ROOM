@@ -539,3 +539,13 @@ dialog {
     transition: none;
   }
 }
+
+@media (pointer:coarse) and (max-width:650px) {
+  #modal:has(.drop-reveal-stage) {max-height:95dvh}
+  #modal-content:has(.drop-reveal-stage) {padding:12px 16px}
+  #modal-content:has(.drop-reveal-stage) :is(h2,p,.drop-number) {margin-block:6px}
+  #modal-content .drop-reveal-stage {min-height:0;height:clamp(88px,21dvh,190px);margin-block:8px}
+  #modal-content .drop-reveal-stage .modal-art {height:100%;margin:0}
+  #modal-content .drop-reveal-stage .modal-art svg {width:clamp(78px,19dvh,168px);height:clamp(78px,19dvh,168px)}
+  #modal-content:has(.drop-reveal-stage) button {min-height:44px;margin-top:7px;padding-block:8px}
+}
